@@ -1,17 +1,1361 @@
 ---
-
+// src/pages/index.astro
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gustitech - Software House profesional yang menyediakan solusi teknologi terbaik untuk bisnis Anda. Pengembangan web, mobile, dan sistem informasi." />
+  <meta name="keywords" content="software house, pengembangan web, aplikasi mobile, sistem informasi, Gustitech" />
+  <meta property="og:title" content="Gustitech - Software House Profesional" />
+  <meta property="og:description" content="Solusi teknologi terbaik untuk bisnis Anda bersama Gustitech." />
+  <meta property="og:type" content="website" />
+  <title>Gustitech | Software House Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-deep: #0B1240;
+      --blue-mid: #1A3A8F;
+      --blue-bright: #2563EB;
+      --blue-light: #60A5FA;
+      --purple-deep: #3B0764;
+      --purple-mid: #7C3AED;
+      --purple-bright: #A855F7;
+      --purple-light: #D8B4FE;
+      --white: #FFFFFF;
+      --white-soft: #F8FAFF;
+      --gray-100: #EEF2FF;
+      --gray-200: #E0E7FF;
+      --gray-400: #818CF8;
+      --gray-600: #4B5563;
+      --gray-800: #1E293B;
+      --glass-bg: rgba(255,255,255,0.07);
+      --glass-border: rgba(255,255,255,0.15);
+      --glass-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--blue-deep);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11, 18, 64, 0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #60A5FA, #A855F7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue-bright), var(--purple-mid));
+      color: white !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: opacity 0.2s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(37,99,235,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 50%, rgba(168,85,247,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 15% 70%, rgba(124,58,237,0.15) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue-light);
+      margin-bottom: 2rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge span { color: var(--purple-light); }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #60A5FA 0%, #A855F7 50%, #60A5FA 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shine 4s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--blue-bright), var(--purple-mid));
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37,99,235,0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--glass-bg);
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(10px);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero-float {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-float-1 {
+      width: 300px; height: 300px;
+      background: rgba(37,99,235,0.15);
+      top: 10%; right: -5%;
+      animation-delay: 0s;
+    }
+
+    .hero-float-2 {
+      width: 200px; height: 200px;
+      background: rgba(168,85,247,0.15);
+      bottom: 10%; left: -3%;
+      animation-delay: -4s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 5rem 2rem; }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    /* ===== ABOUT ===== */
+    #tentang {
+      background: linear-gradient(180deg, var(--blue-deep) 0%, #0D1550 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card-main {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--purple-bright));
+    }
+
+    .about-icon-wrap {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(168,85,247,0.2));
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .vm-cards {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .vm-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s;
+    }
+
+    .vm-card:hover { transform: translateX(4px); }
+
+    .vm-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+      background: rgba(168,85,247,0.1);
+      border: 1px solid rgba(168,85,247,0.2);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .vm-text h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .vm-text p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+
+    /* ===== STATS ===== */
+    #statistik {
+      background: linear-gradient(135deg, #0D1550 0%, #1A0A3C 100%);
+      padding: 4rem 2rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(168,85,247,0.05));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .stat-card:hover { transform: translateY(-6px); border-color: rgba(168,85,247,0.3); }
+    .stat-card:hover::before { opacity: 1; }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--blue-light), var(--purple-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== SERVICES ===== */
+    #layanan {
+      background: linear-gradient(180deg, #1A0A3C 0%, var(--blue-deep) 100%);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--purple-mid));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(168,85,247,0.4);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .svc-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.25), rgba(168,85,247,0.25));
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .svc-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--white);
+    }
+
+    .svc-desc {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+
+    /* ===== PORTFOLIO ===== */
+    #portofolio {
+      background: linear-gradient(180deg, var(--blue-deep) 0%, #0D1550 100%);
+    }
+
+    .porto-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .porto-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(96,165,250,0.4);
+    }
+
+    .porto-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+
+    .porto-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .porto-desc {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    #komentar {
+      background: linear-gradient(180deg, #0D1550 0%, #1A0A3C 100%);
+    }
+
+    .testi-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .testi-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(168,85,247,0.3);
+    }
+
+    .testi-quote {
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--purple-bright);
+      opacity: 0.4;
+      margin-bottom: 0.5rem;
+      font-family: Georgia, serif;
+    }
+
+    .testi-text {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+
+    .testi-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-bright), var(--purple-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .testi-date {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.1rem;
+    }
+
+    /* ===== CONTACT FORM ===== */
+    #minat {
+      background: linear-gradient(180deg, #1A0A3C 0%, var(--blue-deep) 100%);
+    }
+
+    .form-wrap {
+      max-width: 600px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem;
+      margin: 3rem auto 0;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      color: white;
+      font-size: 0.95rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+    input:focus, textarea:focus {
+      border-color: var(--purple-mid);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+    }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    /* ===== CONTACT ===== */
+    #kontak {
+      background: linear-gradient(180deg, var(--blue-deep) 0%, #060B2B 100%);
+    }
+
+    .kontak-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .kontak-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      transition: all 0.3s;
+    }
+
+    .kontak-card:hover {
+      border-color: rgba(96,165,250,0.3);
+      transform: translateY(-4px);
+    }
+
+    .kontak-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(168,85,247,0.2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .kontak-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+      margin-bottom: 0.3rem;
+    }
+
+    .kontak-val {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #060B2B;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 3rem 2rem 2rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.875rem;
+      max-width: 280px;
+      line-height: 1.7;
+      margin-top: 0.75rem;
+    }
+
+    .footer-links h5 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links ul { list-style: none; }
+
+    .footer-links ul li { margin-bottom: 0.6rem; }
+
+    .footer-links ul a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links ul a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-bottom a {
+      color: var(--purple-bright);
+      text-decoration: none;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .empty-state .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .empty-state p { font-size: 0.95rem; }
+
+    .loading-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      padding: 3rem;
+    }
+
+    .loading-dots span {
+      width: 8px; height: 8px;
+      background: var(--purple-bright);
+      border-radius: 50%;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--blue-deep); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--blue-bright), var(--purple-mid));
+      border-radius: 3px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 0.85rem 1.25rem; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: rgba(11,18,64,0.98);
+        backdrop-filter: blur(20px);
+        padding: 1.5rem 2rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--glass-border);
+        z-index: 999;
+      }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .form-wrap { padding: 1.75rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .footer-top { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .kontak-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Gustitech</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#portofolio">Portofolio</a></li>
+      <li><a href="#komentar">Komentar</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+      <li><a href="#minat" class="nav-cta">Mulai Proyek</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-float hero-float-1"></div>
+    <div class="hero-float hero-float-2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">⚡ <span>Software House</span> &nbsp;— Solusi Digital Terpercaya</div>
+      <h1>Wujudkan Ide Digital<br /><span class="gradient-text">Bersama Gustitech</span></h1>
+      <p class="hero-sub">Kami membangun produk digital yang tidak hanya indah, tetapi juga cerdas, cepat, dan berdampak nyata bagi bisnis Anda.</p>
+      <div class="hero-actions">
+        <a href="#minat" class="btn-primary">🚀 Hubungi Kami</a>
+        <a href="#portofolio" class="btn-secondary">👁 Lihat Portofolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG KAMI -->
+  <section id="tentang">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-card-main">
+            <div class="about-icon-wrap">🏢</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:0.75rem;">Gustitech</h3>
+            <p style="color:rgba(255,255,255,0.65);font-size:0.9rem;line-height:1.75;">
+              Gustitech adalah software house profesional yang berdedikasi menghadirkan solusi teknologi berkualitas tinggi. Kami hadir untuk membantu bisnis Anda bertransformasi secara digital dengan layanan pengembangan yang inovatif, handal, dan terukur.
+            </p>
+            <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+              <div style="text-align:center;">
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#60A5FA,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">3+</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);font-weight:600;">Tahun Pengalaman</div>
+              </div>
+              <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
+              <div style="text-align:center;">
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#60A5FA,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">50+</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);font-weight:600;">Klien Puas</div>
+              </div>
+              <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
+              <div style="text-align:center;">
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#60A5FA,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">100%</div>
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);font-weight:600;">Komitmen</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="section-label">Tentang Kami</span>
+          <h2 class="section-title">Teknologi yang<br /><span class="gradient-text">Mendorong Maju</span></h2>
+          <p class="section-desc">Kami percaya bahwa teknologi yang tepat bisa mengubah bisnis. Dengan tim yang berpengalaman dan bersemangat, kami siap menjadi mitra digital terpercaya Anda.</p>
+          <div class="vm-cards">
+            <div class="vm-card">
+              <div class="vm-badge">Visi</div>
+              <div class="vm-text">
+                <h4>Menjadi Software House Terdepan</h4>
+                <p>Menjadi mitra teknologi pilihan utama bagi bisnis yang ingin tumbuh dan bersaing di era digital dengan solusi inovatif dan berkelanjutan.</p>
+              </div>
+            </div>
+            <div class="vm-card">
+              <div class="vm-badge">Misi</div>
+              <div class="vm-text">
+                <h4>Menghadirkan Solusi Terbaik</h4>
+                <p>Membangun produk digital berkualitas tinggi, memberikan layanan prima, dan terus berinovasi untuk memaksimalkan nilai bisnis setiap klien kami.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <section id="statistik">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Dalam Angka</span>
+        <h2 class="section-title">Pencapaian <span class="gradient-text">Gustitech</span></h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="statLayanan">
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="stat-label">Layanan Tersedia</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statPorto">
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="stat-label">Proyek Selesai</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statKomentar">
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="stat-label">Ulasan Klien</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section id="layanan">
+    <div class="container">
+      <span class="section-label">Apa yang Kami Tawarkan</span>
+      <h2 class="section-title">Layanan <span class="gradient-text">Unggulan</span></h2>
+      <p class="section-desc">Dari pengembangan web hingga aplikasi mobile, kami menyediakan solusi lengkap untuk kebutuhan digital bisnis Anda.</p>
+      <div class="cards-grid" id="layananGrid">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTOFOLIO -->
+  <section id="portofolio">
+    <div class="container">
+      <span class="section-label">Karya Terbaik Kami</span>
+      <h2 class="section-title">Portofolio <span class="gradient-text">Proyek</span></h2>
+      <p class="section-desc">Setiap proyek adalah cerita sukses klien yang kami banggakan. Lihat hasil kerja nyata tim Gustitech.</p>
+      <div class="cards-grid" id="portoGrid">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOMENTAR -->
+  <section id="komentar">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Kata Mereka</span>
+        <h2 class="section-title">Ulasan <span class="gradient-text">Klien</span></h2>
+        <p class="section-desc" style="margin:0 auto;">Kepercayaan klien adalah motivasi terbesar kami untuk terus berkembang.</p>
+      </div>
+      <div class="cards-grid" id="komentarGrid">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM MINAT -->
+  <section id="minat">
+    <div class="container" style="text-align:center;">
+      <span class="section-label">Mari Berkolaborasi</span>
+      <h2 class="section-title">Tertarik <span class="gradient-text">Bekerja Sama?</span></h2>
+      <p class="section-desc" style="margin:0 auto 0;">Ceritakan kebutuhan proyek Anda dan kami akan segera menghubungi Anda.</p>
+      <div class="form-wrap">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="minatNama" placeholder="Masukkan nama lengkap Anda" />
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp</label>
+          <input type="tel" id="minatWa" placeholder="Contoh: 08123456789" />
+        </div>
+        <div class="form-group">
+          <label>Keterangan Proyek</label>
+          <textarea id="minatKet" placeholder="Ceritakan kebutuhan proyek Anda secara singkat..."></textarea>
+        </div>
+        <button class="btn-primary" id="btnMinat" style="width:100%;justify-content:center;" onclick="submitMinat()">
+          🚀 Kirim Ketertarikan
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:1rem;">
+        <span class="section-label">Temukan Kami</span>
+        <h2 class="section-title">Hubungi <span class="gradient-text">Kami</span></h2>
+      </div>
+      <div class="kontak-grid" id="kontakGrid">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;background:linear-gradient(135deg,#60A5FA,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Gustitech</div>
+          <p>Software house profesional yang menghadirkan solusi teknologi inovatif untuk transformasi digital bisnis Anda.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigasi</h5>
+          <ul>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#portofolio">Portofolio</a></li>
+            <li><a href="#komentar">Ulasan</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Kontak</h5>
+          <ul>
+            <li><a href="#minat">Mulai Proyek</a></li>
+            <li><a href="#kontak">Lokasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 <a href="#">Gustitech</a>. Semua hak dilindungi.</p>
+        <p>Dibangun dengan ❤️ oleh tim Gustitech</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { db, collection, getDocs, addDoc, query, where, serverTimestamp, doc, getDoc } from '/src/lib/firebase.js';
+
+    // ===== TRACK VISITOR =====
+    async function trackVisitor() {
+      try {
+        await addDoc(collection(db, 'pengunjung'), {
+          createdAt: serverTimestamp()
+        });
+      } catch (e) {
+        console.warn('Track visitor error:', e);
+      }
+    }
+    trackVisitor();
+
+    // ===== LOAD STATS =====
+    async function loadStats() {
+      try {
+        const [layananSnap, portoSnap, komentarSnap] = await Promise.all([
+          getDocs(collection(db, 'layanan')),
+          getDocs(collection(db, 'portofolio')),
+          getDocs(collection(db, 'komentar'))
+        ]);
+        animateCount('statLayanan', layananSnap.size);
+        animateCount('statPorto', portoSnap.size);
+        animateCount('statKomentar', komentarSnap.size);
+      } catch (e) {
+        console.warn('Stats error:', e);
+        ['statLayanan','statPorto','statKomentar'].forEach(id => {
+          document.getElementById(id).textContent = '0';
+        });
+      }
+    }
+
+    function animateCount(id, target) {
+      const el = document.getElementById(id);
+      el.innerHTML = '';
+      let count = 0;
+      const step = Math.max(1, Math.floor(target / 30));
+      const timer = setInterval(() => {
+        count = Math.min(count + step, target);
+        el.textContent = count + '+';
+        if (count >= target) clearInterval(timer);
+      }, 40);
+    }
+
+    // ===== ICONS for services =====
+    const svcIcons = ['⚙️','🌐','📱','🛡️','🎨','💡','📊','🔗','🤖','☁️'];
+
+    // ===== LOAD LAYANAN =====
+    async function loadLayanan() {
+      const grid = document.getElementById('layananGrid');
+      try {
+        const snap = await getDocs(collection(db, 'layanan'));
+        if (snap.empty) {
+          grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🛠️</div><p>Belum ada layanan ditambahkan.</p></div>`;
+          return;
+        }
+        grid.innerHTML = '';
+        snap.forEach((d, i) => {
+          const data = d.data();
+          const icon = svcIcons[i % svcIcons.length];
+          grid.innerHTML += `
+            <div class="service-card">
+              <div class="svc-icon">${icon}</div>
+              <div class="svc-name">${escHtml(data.nama || '')}</div>
+              <div class="svc-desc">${escHtml(data.deskripsi || '')}</div>
+            </div>`;
+        });
+      } catch(e) {
+        grid.innerHTML = `<div class="empty-state"><p>Gagal memuat layanan.</p></div>`;
+      }
+    }
+
+    // ===== LOAD PORTOFOLIO =====
+    async function loadPorto() {
+      const grid = document.getElementById('portoGrid');
+      try {
+        const snap = await getDocs(collection(db, 'portofolio'));
+        if (snap.empty) {
+          grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📁</div><p>Belum ada portofolio ditambahkan.</p></div>`;
+          return;
+        }
+        grid.innerHTML = '';
+        snap.forEach(d => {
+          const data = d.data();
+          grid.innerHTML += `
+            <div class="porto-card">
+              <div class="porto-tag">✦ Proyek</div>
+              <div class="porto-name">${escHtml(data.nama || '')}</div>
+              <div class="porto-desc">${escHtml(data.deskripsi || '')}</div>
+            </div>`;
+        });
+      } catch(e) {
+        grid.innerHTML = `<div class="empty-state"><p>Gagal memuat portofolio.</p></div>`;
+      }
+    }
+
+    // ===== LOAD KOMENTAR =====
+    async function loadKomentar() {
+      const grid = document.getElementById('komentarGrid');
+      try {
+        const snap = await getDocs(collection(db, 'komentar'));
+        if (snap.empty) {
+          grid.innerHTML = `<div class="empty-state"><div class="empty-icon">💬</div><p>Belum ada ulasan klien.</p></div>`;
+          return;
+        }
+        grid.innerHTML = '';
+        snap.forEach(d => {
+          const data = d.data();
+          const initial = (data.nama || '?').charAt(0).toUpperCase();
+          let dateStr = '';
+          if (data.createdAt?.toDate) {
+            dateStr = data.createdAt.toDate().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+          }
+          grid.innerHTML += `
+            <div class="testi-card">
+              <div class="testi-quote">"</div>
+              <div class="testi-text">${escHtml(data.komentar || '')}</div>
+              <div class="testi-meta">
+                <div class="testi-avatar">${initial}</div>
+                <div>
+                  <div class="testi-name">${escHtml(data.nama || '')}</div>
+                  ${dateStr ? `<div class="testi-date">${dateStr}</div>` : ''}
+                </div>
+              </div>
+            </div>`;
+        });
+      } catch(e) {
+        grid.innerHTML = `<div class="empty-state"><p>Gagal memuat ulasan.</p></div>`;
+      }
+    }
+
+    // ===== LOAD KONTAK =====
+    async function loadKontak() {
+      const grid = document.getElementById('kontakGrid');
+      try {
+        const snap = await getDoc(doc(db, 'pengaturan', 'kontak'));
+        const data = snap.exists() ? snap.data() : {
+          email: 'gustitech1@gmail.com',
+          whatsapp: '-',
+          alamat: '-'
+        };
+        grid.innerHTML = `
+          <div class="kontak-card">
+            <div class="kontak-icon">📧</div>
+            <div>
+              <div class="kontak-label">Email</div>
+              <div class="kontak-val">${escHtml(data.email || 'gustitech1@gmail.com')}</div>
+            </div>
+          </div>
+          <div class="kontak-card">
+            <div class="kontak-icon">📱</div>
+            <div>
+              <div class="kontak-label">WhatsApp</div>
+              <div class="kontak-val">${escHtml(data.whatsapp || '-')}</div>
+            </div>
+          </div>
+          <div class="kontak-card">
+            <div class="kontak-icon">📍</div>
+            <div>
+              <div class="kontak-label">Alamat</div>
+              <div class="kontak-val">${escHtml(data.alamat || '-')}</div>
+            </div>
+          </div>`;
+      } catch(e) {
+        grid.innerHTML = `<div class="kontak-card"><p>Gagal memuat kontak.</p></div>`;
+      }
+    }
+
+    // ===== SUBMIT MINAT =====
+    window.submitMinat = async function() {
+      const nama = document.getElementById('minatNama').value.trim();
+      const wa = document.getElementById('minatWa').value.trim();
+      const ket = document.getElementById('minatKet').value.trim();
+      const btn = document.getElementById('btnMinat');
+
+      if (!nama || !wa || !ket) {
+        Swal.fire({ icon:'warning', title:'Lengkapi Data', text:'Semua field wajib diisi.', background:'#1A3A8F', color:'#fff', confirmButtonColor:'#7C3AED' });
+        return;
+      }
+
+      // Cek duplikasi WA
+      try {
+        btn.disabled = true;
+        btn.textContent = '⏳ Mengirim...';
+        const existing = await getDocs(query(collection(db, 'peminat'), where('whatsapp','==', wa)));
+        if (!existing.empty) {
+          Swal.fire({ icon:'info', title:'Sudah Terdaftar', text:'Nomor WhatsApp ini sudah pernah mengirim ketertarikan.', background:'#1A3A8F', color:'#fff', confirmButtonColor:'#7C3AED' });
+          btn.disabled = false;
+          btn.innerHTML = '🚀 Kirim Ketertarikan';
+          return;
+        }
+        await addDoc(collection(db, 'peminat'), {
+          nama, whatsapp: wa, keterangan: ket,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById('minatNama').value = '';
+        document.getElementById('minatWa').value = '';
+        document.getElementById('minatKet').value = '';
+        Swal.fire({ icon:'success', title:'Terima Kasih!', text:'Kami akan menghubungi Anda segera melalui WhatsApp.', background:'#0B1240', color:'#fff', confirmButtonColor:'#7C3AED' });
+      } catch(e) {
+        Swal.fire({ icon:'error', title:'Gagal', text:'Terjadi kesalahan, silakan coba lagi.', background:'#0B1240', color:'#fff', confirmButtonColor:'#7C3AED' });
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🚀 Kirim Ketertarikan';
+      }
+    };
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Init
+    loadStats();
+    loadLayanan();
+    loadPorto();
+    loadKomentar();
+    loadKontak();
+  </script>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.style.background = 'rgba(11,18,64,0.95)';
+      } else {
+        nav.style.background = 'rgba(11,18,64,0.7)';
+      }
+    });
+
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+  </script>
+</body>
 </html>

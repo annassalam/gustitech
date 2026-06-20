@@ -1,0 +1,1405 @@
+---
+// src/pages/gustitech-admin-panel.astro
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel | Gustitech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-deep: #0B1240;
+      --blue-mid: #1A3A8F;
+      --blue-bright: #2563EB;
+      --blue-light: #60A5FA;
+      --purple-deep: #3B0764;
+      --purple-mid: #7C3AED;
+      --purple-bright: #A855F7;
+      --purple-light: #D8B4FE;
+      --white: #FFFFFF;
+      --gray-100: #EEF2FF;
+      --gray-600: #4B5563;
+      --glass-bg: rgba(255,255,255,0.07);
+      --glass-border: rgba(255,255,255,0.12);
+      --glass-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      --success: #10B981;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+      --sidebar-w: 260px;
+      --dark-bg: #060B1F;
+      --dark-card: #0D1232;
+      --dark-border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--dark-bg);
+      color: #E2E8F0;
+      min-height: 100vh;
+    }
+
+    /* ===== LOGIN PAGE ===== */
+    #loginPage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(37,99,235,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 50%, rgba(168,85,247,0.15) 0%, transparent 60%),
+        var(--dark-bg);
+    }
+
+    .login-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(30px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--purple-bright));
+    }
+
+    .login-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #60A5FA, #A855F7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+
+    .login-sub {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+
+    .inp-group { margin-bottom: 1.25rem; }
+
+    .inp-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0.4rem;
+    }
+
+    .inp-group input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: white;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .inp-group input:focus {
+      border-color: var(--purple-mid);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+    }
+
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-bright), var(--purple-mid));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.35);
+    }
+
+    .btn-login:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-login:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ===== ADMIN LAYOUT ===== */
+    #adminPage { display: none; }
+
+    .admin-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--dark-card);
+      border-right: 1px solid var(--dark-border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 100;
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .sidebar-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #60A5FA, #A855F7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sidebar-role {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .sidebar-nav { padding: 1rem 0.75rem; flex: 1; }
+
+    .nav-section {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.75rem;
+      border-radius: 10px;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 2px;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,0.06);
+      color: white;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(168,85,247,0.2));
+      color: white;
+      border: 1px solid rgba(168,85,247,0.2);
+    }
+
+    .nav-item .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+    .sidebar-bottom {
+      padding: 1rem 0.75rem;
+      border-top: 1px solid var(--dark-border);
+    }
+
+    .btn-logout {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.7rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.2);
+      color: #FCA5A5;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .btn-logout:hover {
+      background: rgba(239,68,68,0.2);
+      color: #FEE2E2;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      gap: 1rem;
+    }
+
+    .topbar-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .topbar-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.15rem;
+    }
+
+    .hamburger-admin {
+      display: none;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 0.5rem;
+      cursor: pointer;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    /* ===== PANELS ===== */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ===== STAT CARDS ===== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--purple-bright));
+    }
+
+    .stat-card:hover {
+      border-color: rgba(168,85,247,0.3);
+      transform: translateY(-3px);
+    }
+
+    .stat-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--blue-light), var(--purple-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ===== FILTERS ===== */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      color: rgba(255,255,255,0.6);
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover { color: white; border-color: rgba(255,255,255,0.2); }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(37,99,235,0.3), rgba(168,85,247,0.3));
+      border-color: rgba(168,85,247,0.4);
+      color: white;
+    }
+
+    /* ===== SECTION CARD ===== */
+    .section-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--dark-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-header h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .section-body { padding: 1.5rem; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.78rem; }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--blue-bright), var(--purple-mid));
+      color: white;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.3);
+    }
+
+    .btn-add:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-edit {
+      background: rgba(37,99,235,0.15);
+      color: var(--blue-light);
+      border: 1px solid rgba(37,99,235,0.2);
+    }
+
+    .btn-edit:hover { background: rgba(37,99,235,0.25); }
+
+    .btn-del {
+      background: rgba(239,68,68,0.1);
+      color: #FCA5A5;
+      border: 1px solid rgba(239,68,68,0.2);
+    }
+
+    .btn-del:hover { background: rgba(239,68,68,0.2); }
+
+    .btn-save {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: white;
+    }
+
+    .btn-save:hover { opacity: 0.9; }
+
+    /* ===== TABLE ===== */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      padding: 0.75rem 1rem;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .data-table td {
+      padding: 0.9rem 1rem;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.75);
+      border-top: 1px solid var(--dark-border);
+      vertical-align: top;
+    }
+
+    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .td-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 24px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: white;
+    }
+
+    .modal .inp-group { margin-bottom: 1.25rem; }
+
+    .modal .inp-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .modal input, .modal textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: white;
+      font-size: 0.875rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .modal textarea { resize: vertical; min-height: 100px; }
+
+    .modal input:focus, .modal textarea:focus {
+      border-color: var(--purple-mid);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    .btn-cancel {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .btn-cancel:hover { color: white; border-color: rgba(255,255,255,0.2); }
+
+    /* ===== EMPTY STATE ===== */
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .empty p { font-size: 0.875rem; }
+
+    /* ===== BADGE ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: rgba(37,99,235,0.15); color: var(--blue-light); }
+    .badge-purple { background: rgba(168,85,247,0.15); color: var(--purple-light); }
+
+    /* ===== OVERLAY SIDEBAR MOBILE ===== */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 99;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.show { display: block; }
+      .main { margin-left: 0; padding: 1.25rem; }
+      .hamburger-admin { display: flex; }
+      .stats-row { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .data-table { font-size: 0.8rem; }
+      .data-table th, .data-table td { padding: 0.6rem 0.75rem; }
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+  <div class="login-card">
+    <div class="login-logo">Gustitech</div>
+    <div class="login-sub">Admin Panel — Masuk untuk melanjutkan</div>
+    <div class="inp-group">
+      <label>Username</label>
+      <input type="text" id="loginNama" placeholder="Masukkan username" />
+    </div>
+    <div class="inp-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Masukkan password" onkeydown="if(event.key==='Enter') doLogin()" />
+    </div>
+    <button class="btn-login" id="btnLogin" onclick="doLogin()">🔐 Masuk</button>
+  </div>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div id="adminPage">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">Gustitech</div>
+        <div class="sidebar-role">Admin Panel</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Dashboard</div>
+        <div class="nav-item active" onclick="showPanel('dashboard',this)">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+        <div class="nav-section">Konten</div>
+        <div class="nav-item" onclick="showPanel('layanan',this)">
+          <span class="nav-icon">⚙️</span> Layanan
+        </div>
+        <div class="nav-item" onclick="showPanel('portofolio',this)">
+          <span class="nav-icon">📁</span> Portofolio
+        </div>
+        <div class="nav-item" onclick="showPanel('komentar',this)">
+          <span class="nav-icon">💬</span> Komentar
+        </div>
+        <div class="nav-section">Pengaturan</div>
+        <div class="nav-item" onclick="showPanel('kontak',this)">
+          <span class="nav-icon">📞</span> Kontak
+        </div>
+        <div class="nav-section">Data</div>
+        <div class="nav-item" onclick="showPanel('pengunjung',this)">
+          <span class="nav-icon">👥</span> Pengunjung
+        </div>
+        <div class="nav-item" onclick="showPanel('peminat',this)">
+          <span class="nav-icon">🤝</span> Peminat
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="btn-logout" onclick="doLogout()">🚪 Keluar</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Topbar -->
+      <div class="topbar">
+        <div>
+          <div class="topbar-title" id="panelTitle">Dashboard</div>
+          <div class="topbar-sub" id="panelSub">Ringkasan data Gustitech</div>
+        </div>
+        <button class="hamburger-admin" onclick="toggleSidebar()">☰</button>
+      </div>
+
+      <!-- ===== DASHBOARD PANEL ===== -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon">⚙️</div>
+            <div class="stat-val" id="ds-layanan">—</div>
+            <div class="stat-lbl">Layanan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <div class="stat-val" id="ds-porto">—</div>
+            <div class="stat-lbl">Portofolio</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💬</div>
+            <div class="stat-val" id="ds-komentar">—</div>
+            <div class="stat-lbl">Komentar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-val" id="ds-pengunjung">—</div>
+            <div class="stat-lbl">Pengunjung</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🤝</div>
+            <div class="stat-val" id="ds-peminat">—</div>
+            <div class="stat-lbl">Peminat</div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h3>Filter Statistik</h3>
+            <div class="filter-bar" id="dashFilterBar">
+              <button class="filter-btn active" onclick="setDashFilter('hari',this)">Hari Ini</button>
+              <button class="filter-btn" onclick="setDashFilter('bulan',this)">Bulan Ini</button>
+              <button class="filter-btn" onclick="setDashFilter('tahun',this)">Tahun Ini</button>
+              <button class="filter-btn" onclick="setDashFilter('semua',this)">Semua</button>
+            </div>
+          </div>
+          <div class="section-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div style="background:rgba(255,255,255,0.03);border-radius:12px;padding:1rem;">
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Pengunjung Periode</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;background:linear-gradient(135deg,#60A5FA,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" id="filteredPengunjung">—</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.03);border-radius:12px;padding:1rem;">
+                <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Peminat Periode</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;background:linear-gradient(135deg,#60A5FA,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;" id="filteredPeminat">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LAYANAN PANEL ===== -->
+      <div class="panel" id="panel-layanan">
+        <div class="section-card">
+          <div class="section-header">
+            <h3>⚙️ Manajemen Layanan</h3>
+            <button class="btn btn-add" onclick="openModal('layanan')">+ Tambah Layanan</button>
+          </div>
+          <div class="section-body">
+            <div id="layananTableWrap">
+              <table class="data-table">
+                <thead><tr><th>#</th><th>Nama</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+                <tbody id="layananBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PORTOFOLIO PANEL ===== -->
+      <div class="panel" id="panel-portofolio">
+        <div class="section-card">
+          <div class="section-header">
+            <h3>📁 Manajemen Portofolio</h3>
+            <button class="btn btn-add" onclick="openModal('portofolio')">+ Tambah Portofolio</button>
+          </div>
+          <div class="section-body">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Nama</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+              <tbody id="portoBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== KOMENTAR PANEL ===== -->
+      <div class="panel" id="panel-komentar">
+        <div class="section-card">
+          <div class="section-header">
+            <h3>💬 Manajemen Komentar</h3>
+            <button class="btn btn-add" onclick="openModal('komentar')">+ Tambah Komentar</button>
+          </div>
+          <div class="section-body">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Nama</th><th>Komentar</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+              <tbody id="komentarBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== KONTAK PANEL ===== -->
+      <div class="panel" id="panel-kontak">
+        <div class="section-card">
+          <div class="section-header">
+            <h3>📞 Pengaturan Kontak</h3>
+          </div>
+          <div class="section-body" style="max-width:500px;">
+            <div class="inp-group">
+              <label>Email</label>
+              <input type="email" id="kontakEmail" placeholder="email@perusahaan.com" />
+            </div>
+            <div class="inp-group">
+              <label>Nomor WhatsApp</label>
+              <input type="text" id="kontakWa" placeholder="08123456789" />
+            </div>
+            <div class="inp-group">
+              <label>Alamat</label>
+              <textarea id="kontakAlamat" placeholder="Masukkan alamat lengkap"></textarea>
+            </div>
+            <button class="btn btn-save" onclick="saveKontak()">💾 Simpan Kontak</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PENGUNJUNG PANEL ===== -->
+      <div class="panel" id="panel-pengunjung">
+        <div class="section-card">
+          <div class="section-header">
+            <h3>👥 Data Pengunjung</h3>
+            <div class="filter-bar">
+              <button class="filter-btn active" onclick="filterPengunjung('hari',this)">Hari Ini</button>
+              <button class="filter-btn" onclick="filterPengunjung('bulan',this)">Bulan Ini</button>
+              <button class="filter-btn" onclick="filterPengunjung('tahun',this)">Tahun Ini</button>
+              <button class="filter-btn" onclick="filterPengunjung('semua',this)">Semua</button>
+            </div>
+          </div>
+          <div class="section-body">
+            <div id="pengunjungStat" style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,#60A5FA,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;">—</div>
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Tanggal & Waktu</th></tr></thead>
+              <tbody id="pengunjungBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PEMINAT PANEL ===== -->
+      <div class="panel" id="panel-peminat">
+        <div class="section-card">
+          <div class="section-header">
+            <h3>🤝 Data Peminat</h3>
+            <div class="filter-bar">
+              <button class="filter-btn active" onclick="filterPeminat('hari',this)">Hari Ini</button>
+              <button class="filter-btn" onclick="filterPeminat('bulan',this)">Bulan Ini</button>
+              <button class="filter-btn" onclick="filterPeminat('tahun',this)">Tahun Ini</button>
+              <button class="filter-btn" onclick="filterPeminat('semua',this)">Semua</button>
+            </div>
+          </div>
+          <div class="section-body">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Nama</th><th>WhatsApp</th><th>Keterangan</th><th>Tanggal</th></tr></thead>
+              <tbody id="peminatBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Tambah Data</div>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="btn btn-add" id="modalSaveBtn" onclick="saveModal()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import {
+    db, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, setDoc,
+    query, where, orderBy, onSnapshot, serverTimestamp, Timestamp
+  } from '/src/lib/firebase.js';
+
+  // ===== STATE =====
+  let currentCollection = '';
+  let editDocId = null;
+  let allPengunjung = [];
+  let allPeminat = [];
+  let pengunjungFilter = 'hari';
+  let peminatFilter = 'hari';
+  let dashFilter = 'hari';
+
+  // ===== LOGIN =====
+  window.doLogin = async function() {
+    const nama = document.getElementById('loginNama').value.trim();
+    const pass = document.getElementById('loginPass').value.trim();
+    const btn = document.getElementById('btnLogin');
+    if (!nama || !pass) {
+      Swal.fire({ icon:'warning', title:'Lengkapi Data', text:'Username dan password wajib diisi.', background:'#0D1232', color:'#fff', confirmButtonColor:'#7C3AED' });
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '⏳ Memeriksa...';
+    try {
+      const snap = await getDoc(doc(db, 'admingustitech', 'admin1'));
+      if (!snap.exists()) throw new Error('Admin tidak ditemukan');
+      const data = snap.data();
+      if (data.nama === nama && data.password === pass) {
+        localStorage.setItem('gt_admin_logged', '1');
+        localStorage.setItem('gt_admin_name', nama);
+        showAdmin();
+      } else {
+        Swal.fire({ icon:'error', title:'Login Gagal', text:'Username atau password salah.', background:'#0D1232', color:'#fff', confirmButtonColor:'#7C3AED' });
+      }
+    } catch(e) {
+      Swal.fire({ icon:'error', title:'Error', text:'Gagal menghubungi server.', background:'#0D1232', color:'#fff', confirmButtonColor:'#7C3AED' });
+    }
+    btn.disabled = false;
+    btn.textContent = '🔐 Masuk';
+  };
+
+  function showAdmin() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('adminPage').style.display = 'block';
+    loadDashboard();
+    loadLayanan();
+    loadPorto();
+    loadKomentar();
+    loadKontakForm();
+    loadPengunjung();
+    loadPeminat();
+  }
+
+  window.doLogout = function() {
+    Swal.fire({
+      icon:'question', title:'Keluar?', text:'Yakin ingin keluar dari panel admin?',
+      showCancelButton: true, confirmButtonText: 'Ya, Keluar', cancelButtonText: 'Batal',
+      background:'#0D1232', color:'#fff', confirmButtonColor:'#EF4444', cancelButtonColor:'#374151'
+    }).then(r => {
+      if (r.isConfirmed) {
+        localStorage.removeItem('gt_admin_logged');
+        localStorage.removeItem('gt_admin_name');
+        location.reload();
+      }
+    });
+  };
+
+  // ===== PANEL NAVIGATION =====
+  window.showPanel = function(name, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    if (el) el.classList.add('active');
+
+    const titles = {
+      dashboard: ['Dashboard','Ringkasan data Gustitech'],
+      layanan: ['Manajemen Layanan','CRUD data layanan'],
+      portofolio: ['Manajemen Portofolio','CRUD data portofolio'],
+      komentar: ['Manajemen Komentar','CRUD data komentar klien'],
+      kontak: ['Pengaturan Kontak','Edit informasi kontak perusahaan'],
+      pengunjung: ['Data Pengunjung','Statistik kunjungan website'],
+      peminat: ['Data Peminat','Daftar peminat kerjasama'],
+    };
+    const t = titles[name] || ['—',''];
+    document.getElementById('panelTitle').textContent = t[0];
+    document.getElementById('panelSub').textContent = t[1];
+    closeSidebar();
+  };
+
+  // ===== DATE HELPERS =====
+  function startOf(period) {
+    const now = new Date();
+    if (period === 'hari') {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      return Timestamp.fromDate(d);
+    }
+    if (period === 'bulan') {
+      const d = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0);
+      return Timestamp.fromDate(d);
+    }
+    if (period === 'tahun') {
+      const d = new Date(now.getFullYear(), 0, 1, 0, 0, 0);
+      return Timestamp.fromDate(d);
+    }
+    return null;
+  }
+
+  function filterByPeriod(arr, period, field = 'createdAt') {
+    if (period === 'semua') return arr;
+    const s = startOf(period);
+    if (!s) return arr;
+    return arr.filter(item => {
+      const val = item[field];
+      if (!val) return false;
+      const d = val.toDate ? val.toDate() : new Date(val);
+      return d >= s.toDate();
+    });
+  }
+
+  function fmtDate(ts) {
+    if (!ts) return '-';
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  }
+
+  // ===== DASHBOARD =====
+  async function loadDashboard() {
+    try {
+      const [l, p, k, pj, pm] = await Promise.all([
+        getDocs(collection(db,'layanan')),
+        getDocs(collection(db,'portofolio')),
+        getDocs(collection(db,'komentar')),
+        getDocs(collection(db,'pengunjung')),
+        getDocs(collection(db,'peminat')),
+      ]);
+      document.getElementById('ds-layanan').textContent = l.size;
+      document.getElementById('ds-porto').textContent = p.size;
+      document.getElementById('ds-komentar').textContent = k.size;
+      document.getElementById('ds-pengunjung').textContent = pj.size;
+      document.getElementById('ds-peminat').textContent = pm.size;
+      updateDashFiltered(
+        pj.docs.map(d=>d.data()),
+        pm.docs.map(d=>d.data()),
+        dashFilter
+      );
+    } catch(e) { console.warn(e); }
+  }
+
+  function updateDashFiltered(pj, pm, period) {
+    document.getElementById('filteredPengunjung').textContent = filterByPeriod(pj, period).length;
+    document.getElementById('filteredPeminat').textContent = filterByPeriod(pm, period).length;
+  }
+
+  window.setDashFilter = async function(period, btn) {
+    dashFilter = period;
+    document.querySelectorAll('#dashFilterBar .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const [pj, pm] = await Promise.all([
+      getDocs(collection(db,'pengunjung')),
+      getDocs(collection(db,'peminat')),
+    ]);
+    updateDashFiltered(pj.docs.map(d=>d.data()), pm.docs.map(d=>d.data()), period);
+  };
+
+  // ===== LAYANAN =====
+  let layananCache = [];
+  async function loadLayanan() {
+    try {
+      const snap = await getDocs(collection(db,'layanan'));
+      layananCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderLayanan();
+    } catch(e) { console.warn(e); }
+  }
+
+  function renderLayanan() {
+    const body = document.getElementById('layananBody');
+    if (!layananCache.length) {
+      body.innerHTML = `<tr><td colspan="4"><div class="empty"><div class="empty-icon">⚙️</div><p>Belum ada layanan.</p></div></td></tr>`;
+      return;
+    }
+    body.innerHTML = layananCache.map((item, i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${escH(item.nama)}</strong></td>
+        <td style="max-width:300px;color:rgba(255,255,255,0.55);">${escH(item.deskripsi)}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn btn-sm btn-edit" onclick="openEditModal('layanan','${item.id}')">✏️ Edit</button>
+            <button class="btn btn-sm btn-del" onclick="hapusDoc('layanan','${item.id}')">🗑 Hapus</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  // ===== PORTOFOLIO =====
+  let portoCache = [];
+  async function loadPorto() {
+    try {
+      const snap = await getDocs(collection(db,'portofolio'));
+      portoCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderPorto();
+    } catch(e) { console.warn(e); }
+  }
+
+  function renderPorto() {
+    const body = document.getElementById('portoBody');
+    if (!portoCache.length) {
+      body.innerHTML = `<tr><td colspan="4"><div class="empty"><div class="empty-icon">📁</div><p>Belum ada portofolio.</p></div></td></tr>`;
+      return;
+    }
+    body.innerHTML = portoCache.map((item, i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${escH(item.nama)}</strong></td>
+        <td style="max-width:300px;color:rgba(255,255,255,0.55);">${escH(item.deskripsi)}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn btn-sm btn-edit" onclick="openEditModal('portofolio','${item.id}')">✏️ Edit</button>
+            <button class="btn btn-sm btn-del" onclick="hapusDoc('portofolio','${item.id}')">🗑 Hapus</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  // ===== KOMENTAR =====
+  let komentarCache = [];
+  async function loadKomentar() {
+    try {
+      const snap = await getDocs(collection(db,'komentar'));
+      komentarCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderKomentar();
+    } catch(e) { console.warn(e); }
+  }
+
+  function renderKomentar() {
+    const body = document.getElementById('komentarBody');
+    if (!komentarCache.length) {
+      body.innerHTML = `<tr><td colspan="5"><div class="empty"><div class="empty-icon">💬</div><p>Belum ada komentar.</p></div></td></tr>`;
+      return;
+    }
+    body.innerHTML = komentarCache.map((item, i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${escH(item.nama)}</strong></td>
+        <td style="max-width:280px;color:rgba(255,255,255,0.55);">${escH(item.komentar)}</td>
+        <td style="white-space:nowrap;font-size:0.78rem;color:rgba(255,255,255,0.45);">${fmtDate(item.createdAt)}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn btn-sm btn-edit" onclick="openEditModal('komentar','${item.id}')">✏️ Edit</button>
+            <button class="btn btn-sm btn-del" onclick="hapusDoc('komentar','${item.id}')">🗑 Hapus</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  // ===== KONTAK =====
+  async function loadKontakForm() {
+    try {
+      const snap = await getDoc(doc(db,'pengaturan','kontak'));
+      if (snap.exists()) {
+        const d = snap.data();
+        document.getElementById('kontakEmail').value = d.email || '';
+        document.getElementById('kontakWa').value = d.whatsapp || '';
+        document.getElementById('kontakAlamat').value = d.alamat || '';
+      }
+    } catch(e) { console.warn(e); }
+  }
+
+  window.saveKontak = async function() {
+    const email = document.getElementById('kontakEmail').value.trim();
+    const wa = document.getElementById('kontakWa').value.trim();
+    const alamat = document.getElementById('kontakAlamat').value.trim();
+    if (!email || !wa || !alamat) {
+      toast('Semua field kontak wajib diisi.', 'warning');
+      return;
+    }
+    try {
+      await setDoc(doc(db,'pengaturan','kontak'), { email, whatsapp: wa, alamat });
+      toast('Kontak berhasil disimpan!', 'success');
+    } catch(e) {
+      toast('Gagal menyimpan kontak.', 'error');
+    }
+  };
+
+  // ===== PENGUNJUNG =====
+  async function loadPengunjung() {
+    try {
+      const snap = await getDocs(collection(db,'pengunjung'));
+      allPengunjung = snap.docs.map(d => d.data());
+      renderPengunjung(pengunjungFilter);
+    } catch(e) { console.warn(e); }
+  }
+
+  function renderPengunjung(period) {
+    const filtered = filterByPeriod(allPengunjung, period);
+    document.getElementById('pengunjungStat').textContent = filtered.length + ' Pengunjung';
+    const body = document.getElementById('pengunjungBody');
+    if (!filtered.length) {
+      body.innerHTML = `<tr><td colspan="2"><div class="empty"><p>Tidak ada data pengunjung pada periode ini.</p></div></td></tr>`;
+      return;
+    }
+    body.innerHTML = filtered.slice(0,100).map((item,i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td>${fmtDate(item.createdAt)}</td>
+      </tr>`).join('');
+    if (filtered.length > 100) {
+      body.innerHTML += `<tr><td colspan="2" style="color:rgba(255,255,255,0.35);text-align:center;font-size:0.8rem;">... dan ${filtered.length-100} lainnya</td></tr>`;
+    }
+  }
+
+  window.filterPengunjung = function(period, btn) {
+    pengunjungFilter = period;
+    document.querySelectorAll('#panel-pengunjung .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPengunjung(period);
+  };
+
+  // ===== PEMINAT =====
+  async function loadPeminat() {
+    try {
+      const snap = await getDocs(collection(db,'peminat'));
+      allPeminat = snap.docs.map(d => d.data());
+      renderPeminat(peminatFilter);
+    } catch(e) { console.warn(e); }
+  }
+
+  function renderPeminat(period) {
+    const filtered = filterByPeriod(allPeminat, period);
+    const body = document.getElementById('peminatBody');
+    if (!filtered.length) {
+      body.innerHTML = `<tr><td colspan="5"><div class="empty"><div class="empty-icon">🤝</div><p>Tidak ada data peminat pada periode ini.</p></div></td></tr>`;
+      return;
+    }
+    body.innerHTML = filtered.map((item,i) => `
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${escH(item.nama)}</strong></td>
+        <td>${escH(item.whatsapp)}</td>
+        <td style="max-width:250px;color:rgba(255,255,255,0.55);">${escH(item.keterangan)}</td>
+        <td style="white-space:nowrap;font-size:0.78rem;color:rgba(255,255,255,0.45);">${fmtDate(item.createdAt)}</td>
+      </tr>`).join('');
+  }
+
+  window.filterPeminat = function(period, btn) {
+    peminatFilter = period;
+    document.querySelectorAll('#panel-peminat .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPeminat(period);
+  };
+
+  // ===== MODAL =====
+  window.openModal = function(col) {
+    currentCollection = col;
+    editDocId = null;
+    document.getElementById('modalTitle').textContent = 'Tambah ' + colLabel(col);
+    document.getElementById('modalBody').innerHTML = modalFields(col, {});
+    document.getElementById('modalSaveBtn').textContent = 'Simpan';
+    document.getElementById('modalOverlay').classList.add('open');
+  };
+
+  window.openEditModal = async function(col, id) {
+    currentCollection = col;
+    editDocId = id;
+    try {
+      const snap = await getDoc(doc(db, col, id));
+      const data = snap.exists() ? snap.data() : {};
+      document.getElementById('modalTitle').textContent = 'Edit ' + colLabel(col);
+      document.getElementById('modalBody').innerHTML = modalFields(col, data);
+      document.getElementById('modalSaveBtn').textContent = '💾 Update';
+      document.getElementById('modalOverlay').classList.add('open');
+    } catch(e) { toast('Gagal memuat data.', 'error'); }
+  };
+
+  window.closeModal = function() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    editDocId = null;
+    currentCollection = '';
+  };
+
+  window.saveModal = async function() {
+    const col = currentCollection;
+    let data = {};
+    try {
+      if (col === 'layanan' || col === 'portofolio') {
+        data.nama = document.getElementById('mNama').value.trim();
+        data.deskripsi = document.getElementById('mDeskripsi').value.trim();
+        if (!data.nama || !data.deskripsi) { toast('Semua field wajib diisi.','warning'); return; }
+      } else if (col === 'komentar') {
+        data.nama = document.getElementById('mNama').value.trim();
+        data.komentar = document.getElementById('mKomentar').value.trim();
+        if (!data.nama || !data.komentar) { toast('Semua field wajib diisi.','warning'); return; }
+        if (!editDocId) data.createdAt = serverTimestamp();
+      }
+
+      const saveBtn = document.getElementById('modalSaveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = '⏳...';
+
+      if (editDocId) {
+        await updateDoc(doc(db, col, editDocId), data);
+        toast('Data berhasil diperbarui!', 'success');
+      } else {
+        await addDoc(collection(db, col), data);
+        toast('Data berhasil ditambahkan!', 'success');
+      }
+      closeModal();
+      if (col === 'layanan') { await loadLayanan(); }
+      else if (col === 'portofolio') { await loadPorto(); }
+      else if (col === 'komentar') { await loadKomentar(); }
+      await loadDashboard();
+    } catch(e) {
+      toast('Gagal menyimpan data.', 'error');
+      console.warn(e);
+    } finally {
+      const saveBtn = document.getElementById('modalSaveBtn');
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = editDocId ? '💾 Update' : 'Simpan'; }
+    }
+  };
+
+  window.hapusDoc = async function(col, id) {
+    const result = await Swal.fire({
+      icon: 'warning',
+      title: 'Hapus Data?',
+      text: 'Data yang dihapus tidak dapat dikembalikan.',
+      showCancelButton: true,
+      confirmButtonText: 'Ya, Hapus',
+      cancelButtonText: 'Batal',
+      background: '#0D1232', color: '#fff',
+      confirmButtonColor: '#EF4444', cancelButtonColor: '#374151'
+    });
+    if (!result.isConfirmed) return;
+    try {
+      await deleteDoc(doc(db, col, id));
+      toast('Data berhasil dihapus.', 'success');
+      if (col === 'layanan') { await loadLayanan(); }
+      else if (col === 'portofolio') { await loadPorto(); }
+      else if (col === 'komentar') { await loadKomentar(); }
+      await loadDashboard();
+    } catch(e) {
+      toast('Gagal menghapus data.', 'error');
+    }
+  };
+
+  function modalFields(col, data) {
+    if (col === 'layanan' || col === 'portofolio') {
+      return `
+        <div class="inp-group"><label>Nama</label><input id="mNama" type="text" placeholder="Nama ${colLabel(col)}" value="${escH(data.nama||'')}" /></div>
+        <div class="inp-group"><label>Deskripsi</label><textarea id="mDeskripsi" placeholder="Deskripsi singkat...">${escH(data.deskripsi||'')}</textarea></div>`;
+    }
+    if (col === 'komentar') {
+      return `
+        <div class="inp-group"><label>Nama Klien</label><input id="mNama" type="text" placeholder="Nama klien" value="${escH(data.nama||'')}" /></div>
+        <div class="inp-group"><label>Komentar</label><textarea id="mKomentar" placeholder="Isi komentar klien...">${escH(data.komentar||'')}</textarea></div>`;
+    }
+    return '';
+  }
+
+  function colLabel(col) {
+    return { layanan:'Layanan', portofolio:'Portofolio', komentar:'Komentar' }[col] || col;
+  }
+
+  // ===== UTILITIES =====
+  function escH(str) {
+    return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function toast(msg, icon = 'success') {
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      icon,
+      title: msg,
+      showConfirmButton: false,
+      timer: 2800,
+      timerProgressBar: true,
+      background: '#0D1232',
+      color: '#fff',
+    });
+  }
+
+  // ===== SIDEBAR MOBILE =====
+  window.toggleSidebar = function() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('show');
+  };
+
+  window.closeSidebar = function() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('show');
+  };
+
+  // ===== INIT =====
+  if (localStorage.getItem('gt_admin_logged') === '1') {
+    showAdmin();
+  }
+
+  // Close modal on overlay click
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+
+</body>
+</html>
